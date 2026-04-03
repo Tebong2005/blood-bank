@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request Blood | LifeBlood</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation (same as other pages) -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="home.html" class="logo">Blood<span>Bank</span></a>
+            <ul class="nav-links">
+                <li><a href="home.php">Home</a></li>
+                <li><a href="request.html" class="active">Request Blood</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-buttons">
+                <a href="donate.html" class="btn btn-outline">Donate Blood</a>
+                <a href="hospitals.html" class="btn btn-primary">Locate Hospital</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Request Hero Section -->
+    <section class="request-hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Need Blood?</h1>
+                <p>Submit a request and we'll connect you with donors who can help.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Emergency Alert -->
+    <section class="emergency-alert">
+        <div class="container">
+            <div class="alert-box">
+                <div class="alert-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div class="alert-content">
+                    <h3>Emergency Blood Need?</h3>
+                    <p>If this is a life-threatening emergency requiring immediate blood transfusion, please call our 24/7 emergency hotline first:</p>
+                    <a href="tel:+23765140512" class="emergency-number">
+                        <i class="fas fa-phone-alt"></i> +237 675140512
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Request Form -->
+    <section class="request-form-section">
+        <div class="container">
+            <div class="form-container">
+                <h2>Blood Request Form</h2>
+                <p>Please provide details about the blood needed. All fields are required unless marked optional.</p>
+                
+                <form id="bloodRequestForm">
+                    <div class="form-section">
+                        <h3><i class="fas fa-user-circle"></i> Patient Information</h3>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="patientFirstName">First Name*</label>
+                                <input type="text" id="patientFirstName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="patientLastName">Last Name*</label>
+                                <input type="text" id="patientLastName" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="patientBloodType">Blood Type Needed*</label>
+                            <select id="patientBloodType" required>
+                                <option value="">Select blood type</option>
+                                <option value="O-">O-</option>
+                                <option value="O+">O+</option>
+                                <option value="A-">A-</option>
+                                <option value="A+">A+</option>
+                                <option value="B-">B-</option>
+                                <option value="B+">B+</option>
+                                <option value="AB-">AB-</option>
+                                <option value="AB+">AB+</option>
+                                <option value="unknown">Unknown</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="unitsNeeded">Units Needed*</label>
+                            <input type="number" id="unitsNeeded" min="1" max="10" value="1" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="diagnosis">Diagnosis/Reason for Need*</label>
+                            <textarea id="diagnosis" rows="3" required></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="form-section">
+                        <h3><i class="fas fa-hospital"></i> Hospital Information</h3>
+                        
+                        <div class="form-group">
+                            <label for="hospitalName">Hospital/Clinic Name*</label>
+                            <input type="text" id="hospitalName" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="hospitalLocation">Hospital Location*</label>
+                            <input type="text" id="hospitalLocation" placeholder="City or full address" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="transfusionDate">When is the transfusion needed?*</label>
+                            <select id="urgency" required>
+                                <option value="">Select urgency</option>
+                                <option value="emergency">Immediately (Emergency)</option>
+                                <option value="24hr">Within 24 hours</option>
+                                <option value="48hr">Within 48 hours</option>
+                                <option value="72hr">Within 72 hours</option>
+                                <option value="week">Within a week</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-section">
+                        <h3><i class="fas fa-user-tie"></i> Requester Information</h3>
+                        <p class="form-note">This is the person submitting the request (if different from patient)</p>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="requesterName">Full Name*</label>
+                                <input type="text" id="requesterName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="relationship">Relationship to Patient*</label>
+                                <input type="text" id="relationship" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="requesterEmail">Email*</label>
+                                <input type="email" id="requesterEmail" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="requesterPhone">Phone Number*</label>
+                                <input type="tel" id="requesterPhone" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="additionalInfo">Additional Information (Optional)</label>
+                            <textarea id="additionalInfo" rows="3"></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="form-submit">
+                        <div class="form-group checkbox">
+                            <input type="checkbox" id="consent" required>
+                            <label for="consent">I confirm that the information provided is accurate and consent to share these details with potential donors*</label>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-large">Submit Request</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- What Happens Next -->
+    <section class="next-steps">
+        <div class="container">
+            <h2>What Happens After You Submit</h2>
+            
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3>Request Review</h3>
+                    <p>Our team verifies the request details and contacts the hospital if needed (usually within 2 hours).</p>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3>Donor Matching</h3>
+                    <p>We alert compatible donors in the area and coordinate with blood banks.</p>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3>Confirmation</h3>
+                    <p>You'll receive updates as donors are found and blood is secured for the patient.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="request-faq">
+        <div class="container">
+            <h2>Frequently Asked Questions</h2>
+            
+            <div class="faq-container">
+                <div class="faq-item">
+                    <button class="faq-question">
+                        How quickly can I get blood after submitting a request?
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Response time depends on blood type availability and urgency. For emergencies, we typically respond within 1-2 hours. For less urgent needs, it may take 12-24 hours to confirm availability.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Is there a cost for requesting blood?
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>LifeBlood doesn't charge for connecting patients with donors, but hospitals may have standard processing fees for blood transfusions. We recommend checking with the treating facility.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Can I request blood for future medical procedures?
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Yes, you can schedule requests in advance for planned surgeries. Please indicate the planned transfusion date in your request.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <button class="faq-question">
+                        What if the patient's blood type is unknown?
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Select "Unknown" in the blood type field. The hospital will need to determine the blood type before transfusion, but we can start alerting donors immediately.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (same as other pages) -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a href="home.html" class="logo">Blood<span>Bank</span></a>
+                    <p>Connecting donors with those in need since 2010. Every drop counts.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="home.html">Home</a></li>
+                        <li><a href="donate.html">Donate Blood</a></li>
+                        <li><a href="request.html">Request Blood</a></li>
+                        <li><a href="hospitals.html">Hospitals</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h3>Information</h3>
+                    <ul>
+                        <li><a href="#">Eligibility</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Events</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Crefou Obil Bloodbank, Block 12345</p>
+                    <p><i class="fas fa-phone-alt"></i> +237 675140512</p>
+                    <p><i class="fas fa-envelope"></i> info@BloodBank.org</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 BloodBank. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/script.js"></script>
+    <script src="assets/js/request.js"></script>
+</body>
+</html>

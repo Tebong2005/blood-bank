@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Partner Hospitals | LifeBlood Donation</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation (same as homepage) -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="home.html" class="logo">Blood<span>Bank</span></a>
+            <ul class="nav-links">
+                <li><a href="home.php">Home</a></li>
+                <li><a href="request.html">Request Blood</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html" >Contact</a></li>
+            </ul>
+            <div class="nav-buttons">
+                <a href="donate.html" class="btn btn-outline">Donate Blood</a>
+                <a href="hospitals.html" class="btn btn-primary">Locate Hospital</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hospital Page Hero -->
+    <section class="page-hero hospitals-hero">
+        <div class="container">
+            <h1>Our Partner Hospitals</h1>
+            <p>Find blood donation centers near you</p>
+        </div>
+    </section>
+
+    <!-- Hospital Search and Filters -->
+    <section class="hospital-filters">
+        <div class="container">
+            <div class="filter-container">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="hospitalSearch" placeholder="Search hospitals...">
+                </div>
+                
+                <div class="filter-group">
+                    <label for="bloodTypeFilter">Blood Type Needed:</label>
+                    <select id="bloodTypeFilter">
+                        <option value="all">All Types</option>
+                        <option value="O-">O-</option>
+                        <option value="O+">O+</option>
+                        <option value="A-">A-</option>
+                        <option value="A+">A+</option>
+                        <option value="B-">B-</option>
+                        <option value="B+">B+</option>
+                        <option value="AB-">AB-</option>
+                        <option value="AB+">AB+</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="distanceFilter">Distance:</label>
+                    <select id="distanceFilter">
+                        <option value="10">Within 10 miles</option>
+                        <option value="25">Within 25 miles</option>
+                        <option value="50">Within 50 miles</option>
+                        <option value="100">Within 100 miles</option>
+                        <option value="all">Any distance</option>
+                    </select>
+                </div>
+                
+                <button id="applyFilters" class="btn btn-primary">Apply Filters</button>
+                <button id="resetFilters" class="btn btn-outline">Reset</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hospitals List -->
+    <section class="all-hospitals">
+        <div class="container">
+            <div class="hospital-list-header">
+                <h2>24 Partner Hospitals</h2>
+                <div class="sort-options">
+                    <label for="sortBy">Sort by:</label>
+                    <select id="sortBy">
+                        <option value="distance">Distance</option>
+                        <option value="rating">Rating</option>
+                        <option value="name">Name (A-Z)</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="hospital-list">
+                <!-- Hospital 1 -->
+                <div class="hospital-list-item" data-blood="O-,A-,B+" data-distance="2.5" data-rating="4.8">
+                    <div class="hospital-image" style="background-image: url('https://images.unsplash.com/photo-1579684385127-1ef15d508118?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60');"></div>
+                    <div class="hospital-details">
+                        <div class="hospital-meta">
+                            <span class="distance">2.5 miles</span>
+                            <span class="rating"><i class="fas fa-star"></i> 4.8</span>
+                            <span class="urgent"><i class="fas fa-exclamation-circle"></i> Urgent Need</span>
+                        </div>
+                        <h3>City General Hospital</h3>
+                        <p class="address"><i class="fas fa-map-marker-alt"></i> 123 Health Ave, Downtown</p>
+                        <p class="blood-needed"><i class="fas fa-tint"></i> <strong>Needed:</strong> O-, A-, B+</p>
+                        <p class="hours"><i class="far fa-clock"></i> <strong>Hours:</strong> Mon-Fri: 8am-8pm, Sat-Sun: 9am-5pm</p>
+                        <div class="hospital-actions">
+                            <a href="tel:+18005551234" class="btn btn-small"><i class="fas fa-phone-alt"></i> Call</a>
+                            <a href="/hospitals/city-general" class="btn btn-small btn-primary">Details</a>
+                            <a href="https://maps.google.com" target="_blank" class="btn btn-small"><i class="fas fa-directions"></i> Directions</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Hospital 2 -->
+                <div class="hospital-list-item" data-blood="O+,AB-,A+" data-distance="5.1" data-rating="4.6">
+                    <div class="hospital-image" style="background-image: url('https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60');"></div>
+                    <div class="hospital-details">
+                        <div class="hospital-meta">
+                            <span class="distance">5.1 miles</span>
+                            <span class="rating"><i class="fas fa-star"></i> 4.6</span>
+                        </div>
+                        <h3>University Medical Center</h3>
+                        <p class="address"><i class="fas fa-map-marker-alt"></i> 456 College Blvd, Westside</p>
+                        <p class="blood-needed"><i class="fas fa-tint"></i> <strong>Needed:</strong> O+, AB-, A+</p>
+                        <p class="hours"><i class="far fa-clock"></i> <strong>Hours:</strong> Mon-Sun: 7am-10pm</p>
+                        <div class="hospital-actions">
+                            <a href="tel:+18005551234" class="btn btn-small"><i class="fas fa-phone-alt"></i> Call</a>
+                            <a href="/hospitals/university-medical" class="btn btn-small btn-primary">Details</a>
+                            <a href="https://maps.google.com" target="_blank" class="btn btn-small"><i class="fas fa-directions"></i> Directions</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Hospital 3 -->
+                <div class="hospital-list-item" data-blood="O+,AB-" data-distance="7.3" data-rating="4.9">
+                    <div class="hospital-image" style="background-image: url('https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60');"></div>
+                    <div class="hospital-details">
+                        <div class="hospital-meta">
+                            <span class="distance">7.3 miles</span>
+                            <span class="rating"><i class="fas fa-star"></i> 4.9</span>
+                            <span class="urgent"><i class="fas fa-exclamation-circle"></i> Urgent Need</span>
+                        </div>
+                        <h3>Children's Mercy Hospital</h3>
+                        <p class="address"><i class="fas fa-map-marker-alt"></i> 789 Hope St, Midtown</p>
+                        <p class="blood-needed"><i class="fas fa-tint"></i> <strong>Needed:</strong> O+, AB-</p>
+                        <p class="hours"><i class="far fa-clock"></i> <strong>Hours:</strong> Mon-Fri: 9am-7pm, Sat: 10am-4pm</p>
+                        <div class="hospital-actions">
+                            <a href="tel:+18005551234" class="btn btn-small"><i class="fas fa-phone-alt"></i> Call</a>
+                            <a href="/hospitals/childrens-mercy" class="btn btn-small btn-primary">Details</a>
+                            <a href="https://maps.google.com" target="_blank" class="btn btn-small"><i class="fas fa-directions"></i> Directions</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Hospital 4 -->
+                <div class="hospital-list-item" data-blood="B+,A+" data-distance="10.2" data-rating="4.7">
+                    <div class="hospital-image" style="background-image: url('https://images.unsplash.com/photo-1530026186672-2cd00ffc50fe?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60');"></div>
+                    <div class="hospital-details">
+                        <div class="hospital-meta">
+                            <span class="distance">10.2 miles</span>
+                            <span class="rating"><i class="fas fa-star"></i> 4.7</span>
+                        </div>
+                        <h3>Veterans Health Center</h3>
+                        <p class="address"><i class="fas fa-map-marker-alt"></i> 101 Service Rd, Northside</p>
+                        <p class="blood-needed"><i class="fas fa-tint"></i> <strong>Needed:</strong> B+, A+</p>
+                        <p class="hours"><i class="far fa-clock"></i> <strong>Hours:</strong> Mon-Fri: 8am-6pm</p>
+                        <div class="hospital-actions">
+                            <a href="tel:+18005551234" class="btn btn-small"><i class="fas fa-phone-alt"></i> Call</a>
+                            <a href="/hospitals/veterans-health" class="btn btn-small btn-primary">Details</a>
+                            <a href="https://maps.google.com" target="_blank" class="btn btn-small"><i class="fas fa-directions"></i> Directions</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Hospital 5 -->
+                <div class="hospital-list-item" data-blood="O-,A-,AB+" data-distance="12.5" data-rating="4.5">
+                    <div class="hospital-image" style="background-image: url('https://images.unsplash.com/photo-1551601651-bc60f254d532?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60');"></div>
+                    <div class="hospital-details">
+                        <div class="hospital-meta">
+                            <span class="distance">12.5 miles</span>
+                            <span class="rating"><i class="fas fa-star"></i> 4.5</span>
+                            <span class="urgent"><i class="fas fa-exclamation-circle"></i> Urgent Need</span>
+                        </div>
+                        <h3>Metropolitan Regional</h3>
+                        <p class="address"><i class="fas fa-map-marker-alt"></i> 202 Metro Parkway, Eastside</p>
+                        <p class="blood-needed"><i class="fas fa-tint"></i> <strong>Needed:</strong> O-, A-, AB+</p>
+                        <p class="hours"><i class="far fa-clock"></i> <strong>Hours:</strong> 24/7 Emergency Donation</p>
+                        <div class="hospital-actions">
+                            <a href="tel:+18005551234" class="btn btn-small"><i class="fas fa-phone-alt"></i> Call</a>
+                            <a href="/hospitals/metropolitan-regional" class="btn btn-small btn-primary">Details</a>
+                            <a href="https://maps.google.com" target="_blank" class="btn btn-small"><i class="fas fa-directions"></i> Directions</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Hospital 6 -->
+                <div class="hospital-list-item" data-blood="all" data-distance="15.8" data-rating="4.3">
+                    <div class="hospital-image" style="background-image: url('https://images.unsplash.com/photo-1582254465498-6bc70419b607?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60');"></div>
+                    <div class="hospital-details">
+                        <div class="hospital-meta">
+                            <span class="distance">15.8 miles</span>
+                            <span class="rating"><i class="fas fa-star"></i> 4.3</span>
+                        </div>
+                        <h3>Community Health Center</h3>
+                        <p class="address"><i class="fas fa-map-marker-alt"></i> 303 Main Street, Riverside</p>
+                        <p class="blood-needed"><i class="fas fa-tint"></i> <strong>Needed:</strong> All blood types</p>
+                        <p class="hours"><i class="far fa-clock"></i> <strong>Hours:</strong> Tue-Thu: 10am-6pm, Sat: 9am-3pm</p>
+                        <div class="hospital-actions">
+                            <a href="tel:+18005551234" class="btn btn-small"><i class="fas fa-phone-alt"></i> Call</a>
+                            <a href="/hospitals/community-health" class="btn btn-small btn-primary">Details</a>
+                            <a href="https://maps.google.com" target="_blank" class="btn btn-small"><i class="fas fa-directions"></i> Directions</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="pagination">
+                <button class="btn btn-outline" disabled><i class="fas fa-chevron-left"></i> Previous</button>
+                <span>Page 1 of 3</span>
+                <button class="btn btn-outline">Next <i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map View Section -->
+    <section class="hospital-map">
+        <div class="container">
+            <h2>Hospital Locations</h2>
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d10505.352410541069!2d11.490779261669886!3d3.856461920340521!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x108bcf4119e7f55f%3A0x6c80b08abf0690be!2sCarrefour%20Obili!5e0!3m2!1sen!2scm!4v1743615541167!5m2!1sen!2scm" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" 
+                        width="100%" 
+                        height="450" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (same as homepage) -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a href="home.html" class="logo">Blood<span>Bank</span></a>
+                    <p>Connecting donors with those in need since 2010. Every drop counts.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="home.html">Home</a></li>
+                        <li><a href="donate.html">Donate Blood</a></li>
+                        <li><a href="request.html">Request Blood</a></li>
+                        <li><a href="hospitals.html">Hospitals</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h3>Information</h3>
+                    <ul>
+                        <li><a href="#">Eligibility</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Events</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Crefou Obil Bloodbank, Block 12345</p>
+                    <p><i class="fas fa-phone-alt"></i> +237 675140512</p>
+                    <p><i class="fas fa-envelope"></i> info@BloodBank.org</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 BloodBank. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/script.js"></script>
+    <script src="assets/js/hospitals.js"></script>
+</body>
+</html>

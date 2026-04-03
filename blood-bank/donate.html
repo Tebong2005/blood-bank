@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donate Blood | LifeBlood</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation (same as other pages) -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="home.html" class="logo">Blood<span>Bank</span></a>
+            <ul class="nav-links">
+                <li><a href="home.php">Home</a></li>
+                <li><a href="request.html">Request Blood</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-buttons">
+                <a href="donate.html" class="btn btn-outline">Donate Blood</a>
+                <a href="hospitals.html" class="btn btn-primary">Locate Hospital</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Donation Hero Section -->
+    <section class="donation-hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Donate Blood, Save Lives</h1>
+                <p>Your donation can help up to 3 people in need. Schedule your appointment today.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Donation Process Steps -->
+    <section class="donation-process">
+        <div class="container">
+            <h2>The Donation Process</h2>
+            <div class="process-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Registration</h3>
+                    <p>Complete the donor registration form with your personal information.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Health Screening</h3>
+                    <p>Quick health check including blood pressure, pulse, and hemoglobin test.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Donation</h3>
+                    <p>Actual blood donation takes about 8-10 minutes.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Refreshments</h3>
+                    <p>Enjoy snacks and drinks while you rest before resuming your day.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Eligibility Checker -->
+    <section class="eligibility-checker">
+        <div class="container">
+            <div class="checker-container">
+                <h2>Am I Eligible to Donate?</h2>
+                <p>Check if you meet the basic requirements to donate blood</p>
+                
+                <div class="eligibility-form">
+                    <div class="form-group">
+                        <label for="age">Age</label>
+                        <input type="number" id="age" min="16" max="80" placeholder="Enter your age">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="weight">Weight (lbs)</label>
+                        <input type="number" id="weight" min="50" max="500" placeholder="Enter your weight">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="health">General Health</label>
+                        <select id="health">
+                            <option value="">Select your health status</option>
+                            <option value="good">Good - Feeling healthy</option>
+                            <option value="cold">Have cold/flu symptoms</option>
+                            <option value="chronic">Chronic illness</option>
+                            <option value="recent-surgery">Recent surgery</option>
+                        </select>
+                    </div>
+                    
+                    <button id="checkEligibility" class="btn btn-primary">Check Eligibility</button>
+                    
+                    <div id="eligibilityResult" class="eligibility-result">
+                        <!-- Results will be shown here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Appointment Scheduler -->
+    <section class="appointment-scheduler">
+        <div class="container">
+            <h2>Schedule Your Donation</h2>
+            <p>Select a location, date and time that works for you</p>
+            
+            <div class="scheduler-container">
+                <div class="scheduler-steps">
+                    <div class="step active" data-step="1">
+                        <span>1</span>
+                        <p>Location</p>
+                    </div>
+                    <div class="step" data-step="2">
+                        <span>2</span>
+                        <p>Date & Time</p>
+                    </div>
+                    <div class="step" data-step="3">
+                        <span>3</span>
+                        <p>Your Info</p>
+                    </div>
+                    <div class="step" data-step="4">
+                        <span>4</span>
+                        <p>Confirmation</p>
+                    </div>
+                </div>
+                
+                <div class="scheduler-content">
+                    <!-- Step 1: Location Selection -->
+                    <div class="scheduler-step active" id="step-1">
+                        <h3>Select a Donation Center</h3>
+                        <div class="location-search">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="locationSearch" placeholder="Search by city or zip code">
+                        </div>
+                        
+                        <div class="location-list">
+                            <div class="location-card selected">
+                                <h4>City General Hospital</h4>
+                                <p><i class="fas fa-map-marker-alt"></i> 123 Health Ave, Downtown</p>
+                                <p><i class="fas fa-phone-alt"></i> (800) 555-1234</p>
+                                <p><i class="far fa-clock"></i> Mon-Fri: 8am-8pm, Sat-Sun: 9am-5pm</p>
+                                <button class="btn btn-small select-location">Select</button>
+                            </div>
+                            
+                            <div class="location-card">
+                                <h4>University Medical Center</h4>
+                                <p><i class="fas fa-map-marker-alt"></i> 456 College Blvd, Westside</p>
+                                <p><i class="fas fa-phone-alt"></i> (800) 555-5678</p>
+                                <p><i class="far fa-clock"></i> Mon-Sun: 7am-10pm</p>
+                                <button class="btn btn-small select-location">Select</button>
+                            </div>
+                            
+                            <div class="location-card">
+                                <h4>Children's Mercy Hospital</h4>
+                                <p><i class="fas fa-map-marker-alt"></i> 789 Hope St, Midtown</p>
+                                <p><i class="fas fa-phone-alt"></i> (800) 555-9012</p>
+                                <p><i class="far fa-clock"></i> Mon-Fri: 9am-7pm, Sat: 10am-4pm</p>
+                                <button class="btn btn-small select-location">Select</button>
+                            </div>
+                        </div>
+                        
+                        <div class="step-actions">
+                            <button class="btn btn-primary next-step" data-next="2">Next</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 2: Date & Time Selection -->
+                    <div class="scheduler-step" id="step-2">
+                        <h3>Select Date & Time</h3>
+                        
+                        <div class="date-selection">
+                            <div class="month-header">
+                                <button class="btn btn-outline prev-month"><i class="fas fa-chevron-left"></i></button>
+                                <h4>November 2023</h4>
+                                <button class="btn btn-outline next-month"><i class="fas fa-chevron-right"></i></button>
+                            </div>
+                            
+                            <div class="day-names">
+                                <span>Sun</span>
+                                <span>Mon</span>
+                                <span>Tue</span>
+                                <span>Wed</span>
+                                <span>Thu</span>
+                                <span>Fri</span>
+                                <span>Sat</span>
+                            </div>
+                            
+                            <div class="days-grid">
+                                <!-- Days will be populated by JavaScript -->
+                            </div>
+                        </div>
+                        
+                        <div class="time-selection">
+                            <h4>Available Times</h4>
+                            <div class="time-slots">
+                                <button class="time-slot">8:00 AM</button>
+                                <button class="time-slot">9:00 AM</button>
+                                <button class="time-slot">10:00 AM</button>
+                                <button class="time-slot">11:00 AM</button>
+                                <button class="time-slot">12:00 PM</button>
+                                <button class="time-slot">1:00 PM</button>
+                                <button class="time-slot">2:00 PM</button>
+                                <button class="time-slot">3:00 PM</button>
+                                <button class="time-slot">4:00 PM</button>
+                            </div>
+                        </div>
+                        
+                        <div class="step-actions">
+                            <button class="btn btn-outline prev-step" data-prev="1">Back</button>
+                            <button class="btn btn-primary next-step" data-next="3">Next</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 3: Donor Information -->
+                    <div class="scheduler-step" id="step-3">
+                        <h3>Your Information</h3>
+                        
+                        <div class="donor-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="firstName">First Name*</label>
+                                    <input type="text" id="firstName" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="lastName">Last Name*</label>
+                                    <input type="text" id="lastName" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email">Email*</label>
+                                <input type="email" id="email" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="phone">Phone Number*</label>
+                                <input type="tel" id="phone" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="bloodType">Blood Type (if known)</label>
+                                <select id="bloodType">
+                                    <option value="">I don't know</option>
+                                    <option value="O-">O-</option>
+                                    <option value="O+">O+</option>
+                                    <option value="A-">A-</option>
+                                    <option value="A+">A+</option>
+                                    <option value="B-">B-</option>
+                                    <option value="B+">B+</option>
+                                    <option value="AB-">AB-</option>
+                                    <option value="AB+">AB+</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group checkbox">
+                                <input type="checkbox" id="termsAgree" required>
+                                <label for="termsAgree">I agree to the <a href="/terms">Terms of Service</a> and <a href="/privacy">Privacy Policy</a>*</label>
+                            </div>
+                        </div>
+                        
+                        <div class="step-actions">
+                            <button class="btn btn-outline prev-step" data-prev="2">Back</button>
+                            <button class="btn btn-primary next-step" data-next="4">Continue</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 4: Confirmation -->
+                    <div class="scheduler-step" id="step-4">
+                        <div class="confirmation-content">
+                            <div class="confirmation-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <h3>Appointment Scheduled!</h3>
+                            
+                            <div class="appointment-details">
+                                <h4>Your Donation Appointment</h4>
+                                <p><strong>Location:</strong> <span id="confirm-location">City General Hospital</span></p>
+                                <p><strong>Date:</strong> <span id="confirm-date">November 15, 2023</span></p>
+                                <p><strong>Time:</strong> <span id="confirm-time">10:00 AM</span></p>
+                                <p><strong>Donor:</strong> <span id="confirm-name">John Doe</span></p>
+                            </div>
+                            
+                            <div class="confirmation-message">
+                                <p>Thank you for scheduling your blood donation! A confirmation email has been sent to <span id="confirm-email">john@example.com</span>.</p>
+                                <p>Please remember to bring a valid photo ID and drink plenty of water before your donation.</p>
+                            </div>
+                            
+                            <div class="confirmation-actions">
+                                <a href="donate.html" class="btn btn-primary">Schedule Another</a>
+                                <a href="home.html" class="btn btn-outline">Back to Home</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Donation Tips -->
+    <section class="donation-tips">
+        <div class="container">
+            <h2>Preparing for Your Donation</h2>
+            
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-tint"></i>
+                    </div>
+                    <h3>Before Donating</h3>
+                    <ul>
+                        <li>Drink plenty of water</li>
+                        <li>Eat iron-rich foods</li>
+                        <li>Get a good night's sleep</li>
+                        <li>Avoid alcohol 24 hours before</li>
+                    </ul>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-notes-medical"></i>
+                    </div>
+                    <h3>What to Bring</h3>
+                    <ul>
+                        <li>Valid photo ID</li>
+                        <li>List of medications</li>
+                        <li>Donor card (if you have one)</li>
+                        <li>Reading material (optional)</li>
+                    </ul>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h3>After Donating</h3>
+                    <ul>
+                        <li>Drink extra fluids</li>
+                        <li>Avoid heavy lifting</li>
+                        <li>Keep bandage on for several hours</li>
+                        <li>Eat iron-rich meals</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (same as other pages) -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a href="home.html" class="logo">Blood<span>Bank</span></a>
+                    <p>Connecting donors with those in need since 2010. Every drop counts.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="home.html">Home</a></li>
+                        <li><a href="donate.html">Donate Blood</a></li>
+                        <li><a href="request.html">Request Blood</a></li>
+                        <li><a href="hospitals.html">Hospitals</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h3>Information</h3>
+                    <ul>
+                        <li><a href="#">Eligibility</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Events</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Crefou Obil Bloodbank, Block 12345</p>
+                    <p><i class="fas fa-phone-alt"></i> +237 675140512</p>
+                    <p><i class="fas fa-envelope"></i> info@BloodBank.org</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 BloodBank. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/script.js"></script>
+    <script src="assets/js/donate.js"></script>
+</body>
+</html>

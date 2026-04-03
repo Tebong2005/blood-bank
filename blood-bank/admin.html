@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | LifeBlood</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="assets/css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.11.5/css/jquery.dataTables.min.css">
+</head>
+<body>
+    <!-- Admin Sidebar -->
+    <div class="admin-container">
+        <aside class="admin-sidebar">
+            <div class="sidebar-header">
+                <h2>Blood<span>Bank</span></h2>
+                <p>Admin Dashboard</p>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="active">
+                        <a href="#dashboard">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#hospitals">
+                            <i class="fas fa-hospital"></i>
+                            <span>Hospitals</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#donors">
+                            <i class="fas fa-hand-holding-heart"></i>
+                            <span>Donors</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#requests">
+                            <i class="fas fa-tint"></i>
+                            <span>Blood Requests</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#users">
+                            <i class="fas fa-users"></i>
+                            <span>Users</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#reports">
+                            <i class="fas fa-chart-bar"></i>
+                            <span>Reports</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#settings">
+                            <i class="fas fa-cog"></i>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="admin-profile">
+                    <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Admin">
+                    <div>
+                        <h4>Admin User</h4>
+                        <p>Super Admin</p>
+                    </div>
+                </div>
+                <a href="/logout" class="btn btn-logout">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <header class="admin-header">
+                <div class="header-left">
+                    <button class="sidebar-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1>Admin Dashboard</h1>
+                </div>
+                <div class="header-right">
+                    <div class="notifications">
+                        <button class="notification-btn">
+                            <i class="fas fa-bell"></i>
+                            <span class="badge">3</span>
+                        </button>
+                        <div class="notification-dropdown">
+                            <div class="notification-item">
+                                <i class="fas fa-tint notification-urgent"></i>
+                                <div>
+                                    <p>New urgent blood request for O-</p>
+                                    <small>2 minutes ago</small>
+                                </div>
+                            </div>
+                            <div class="notification-item">
+                                <i class="fas fa-hospital notification-info"></i>
+                                <div>
+                                    <p>New hospital registration needs approval</p>
+                                    <small>1 hour ago</small>
+                                </div>
+                            </div>
+                            <div class="notification-item">
+                                <i class="fas fa-user notification-success"></i>
+                                <div>
+                                    <p>5 new donors registered today</p>
+                                    <small>3 hours ago</small>
+                                </div>
+                            </div>
+                            <a href="#" class="view-all">View All Notifications</a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Overview -->
+            <section id="dashboard" class="dashboard-section active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background-color: #e3f2fd;">
+                            <i class="fas fa-hospital" style="color: #1976d2;"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>24</h3>
+                            <p>Partner Hospitals</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background-color: #e8f5e9;">
+                            <i class="fas fa-hand-holding-heart" style="color: #388e3c;"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>1,248</h3>
+                            <p>Registered Donors</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background-color: #fff3e0;">
+                            <i class="fas fa-tint" style="color: #ffa000;"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>86</h3>
+                            <p>Active Requests</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background-color: #f3e5f5;">
+                            <i class="fas fa-users" style="color: #8e24aa;"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>2,456</h3>
+                            <p>Total Users</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="charts-row">
+                    <div class="chart-card">
+                        <h3>Blood Requests by Type</h3>
+                        <div class="chart-container">
+                            <canvas id="bloodTypeChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Donations Last 30 Days</h3>
+                        <div class="chart-container">
+                            <canvas id="donationsChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recent-activity">
+                    <h3>Recent Activity</h3>
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <div class="activity-icon success">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="activity-content">
+                                <p><strong>John Doe</strong> donated blood at <strong>City General Hospital</strong></p>
+                                <small>10 minutes ago</small>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon urgent">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="activity-content">
+                                <p>New urgent request for <strong>AB-</strong> at <strong>Children's Hospital</strong></p>
+                                <small>25 minutes ago</small>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon info">
+                                <i class="fas fa-info-circle"></i>
+                            </div>
+                            <div class="activity-content">
+                                <p><strong>Regional Medical Center</strong> was added as a partner hospital</p>
+                                <small>2 hours ago</small>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon warning">
+                                <i class="fas fa-user-clock"></i>
+                            </div>
+                            <div class="activity-content">
+                                <p><strong>Sarah Johnson</strong> is now eligible to donate again</p>
+                                <small>5 hours ago</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Hospitals Management -->
+            <section id="hospitals" class="dashboard-section">
+                <div class="section-header">
+                    <h2>Hospital Management</h2>
+                    <button class="btn btn-primary" id="addHospitalBtn">
+                        <i class="fas fa-plus"></i> Add Hospital
+                    </button>
+                </div>
+
+                <div class="table-container">
+                    <table id="hospitalsTable" class="display">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Hospital Name</th>
+                                <th>Location</th>
+                                <th>Contact</th>
+                                <th>Blood Types</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>H001</td>
+                                <td>City General Hospital</td>
+                                <td>Downtown</td>
+                                <td>(800) 555-1234</td>
+                                <td>O-, A-, B+</td>
+                                <td><span class="status active">Active</span></td>
+                                <td>
+                                    <button class="btn-action edit"><i class="fas fa-edit"></i></button>
+                                    <button class="btn-action view"><i class="fas fa-eye"></i></button>
+                                    <button class="btn-action delete"><i class="fas fa-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>H002</td>
+                                <td>University Medical Center</td>
+                                <td>Westside</td>
+                                <td>(800) 555-5678</td>
+                                <td>All Types</td>
+                                <td><span class="status active">Active</span></td>
+                                <td>
+                                    <button class="btn-action edit"><i class="fas fa-edit"></i></button>
+                                    <button class="btn-action view"><i class="fas fa-eye"></i></button>
+                                    <button class="btn-action delete"><i class="fas fa-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>H003</td>
+                                <td>Children's Mercy Hospital</td>
+                                <td>Midtown</td>
+                                <td>(800) 555-9012</td>
+                                <td>O+, AB-</td>
+                                <td><span class="status active">Active</span></td>
+                                <td>
+                                    <button class="btn-action edit"><i class="fas fa-edit"></i></button>
+                                    <button class="btn-action view"><i class="fas fa-eye"></i></button>
+                                    <button class="btn-action delete"><i class="fas fa-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>H004</td>
+                                <td>Veterans Health Center</td>
+                                <td>Northside</td>
+                                <td>(800) 555-3456</td>
+                                <td>B+, A+</td>
+                                <td><span class="status active">Active</span></td>
+                                <td>
+                                    <button class="btn-action edit"><i class="fas fa-edit"></i></button>
+                                    <button class="btn-action view"><i class="fas fa-eye"></i></button>
+                                    <button class="btn-action delete"><i class="fas fa-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>H005</td>
+                                <td>Regional Medical Center</td>
+                                <td>Eastside</td>
+                                <td>(800) 555-7890</td>
+                                <td>O-, A-, AB+</td>
+                                <td><span class="status pending">Pending</span></td>
+                                <td>
+                                    <button class="btn-action approve"><i class="fas fa-check"></i></button>
+                                    <button class="btn-action view"><i class="fas fa-eye"></i></button>
+                                    <button class="btn-action delete"><i class="fas fa-trash"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Donors Management -->
+            <section id="donors" class="dashboard-section">
+                <div class="section-header">
+                    <h2>Donor Management</h2>
+                    <div class="header-actions">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" placeholder="Search donors...">
+                        </div>
+                        <button class="btn btn-outline">
+                            <i class="fas fa-filter"></i> Filter
+                        </button>
+                        <button class="btn btn-primary">
+                            <i class="fas fa-download"></i> Export
+                        </button>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table id="donorsTable" class="display">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Donor Name</th>
+                                <th>Blood Type</th>
+                                <th>Last Donation</th>
+                                <th>Total Donations</th>
+                                <th>Contact</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>D1001</td>
+                                <td>John Smith</td>
+                                <td>O+</td>
+                                <td>2023-10-15</td>
+                                <td>12</td>
+                                <td>john@example.com</td>
+                                <td><span class="status eligible">Eligible</span></td>
+                                <td>
+                                    <button class="btn-action view"><i class="fas fa-eye"></i></button>
+                                    <button class="btn-action message"><i class="fas fa-envelope"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>D1002</td>
+                                <td>Sarah Johnson</td>
+                                <td>A-</td>
+                                <td>2023-09-28</td>
+                                <td>8</td>
+                                <td>sarah@example.com</td>
+                                <td><span class="status eligible">Eligible</span></td>
+                                <td>
+                                    <button class="btn-action view"><i class="fas fa-eye"></i></button>
+                                    <button class="btn-action message"><i class="fas fa-envelope"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>D1003</td>
+                                <td>Michael Brown</td>
+                                <td>B+</td>
+                                <td>2023-11-02</td>
+                                <td>5</td>
+                                <td>michael@example.com</td>
+                                <td><span class="status cooldown">In Cooldown</span></td>
+                                <td>
+                                    <button class="btn-action view"><i class="fas fa-eye"></i></button>
+                                    <button class="btn-action message"><i class="fas fa-envelope"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>D1004</td>
+                                <td>Emily Davis</td>
+                                <td>AB-</td>
+                                <td>2023-08-10</td>
+                                <td>3</td>
+                                <td>emily@example.com</td>
+                                <td><span class="status eligible">Eligible</span></td>
+                                <td>
+                                    <button class="btn-action view"><i class="fas fa-eye"></i></button>
+                                    <button class="btn-action message"><i class="fas fa-envelope"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>D1005</td>
+                                <td>Robert Wilson</td>
+                                <td>O-</td>
+                                <td>2023-07-22</td>
+                                <td>15</td>
+                                <td>robert@example.com</td>
+                                <td><span class="status eligible">Eligible</span></td>
+                                <td>
+                                    <button class="btn-action view"><i class="fas fa-eye"></i></button>
+                                    <button class="btn-action message"><i class="fas fa-envelope"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Blood Requests Management -->
+            <section id="requests" class="dashboard-section">
+                <div class="section-header">
+                    <h2>Blood Request Management</h2>
+                    <div class="header-actions">
+                        <div class="filter-tabs">
+                            <button class="filter-btn active">All</button>
+                            <button class="filter-btn">Pending</button>
+                            <button class="filter-btn">Urgent</button>
+                            <button class="filter-btn">Fulfilled</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table id="requestsTable" class="display">
+                        <thead>
+                            <tr>
+                                <th>Req ID</th>
+                                <th>Patient</th>
+                                <th>Blood Type</th>
+                                <th>Units</th>
+                                <th>Hospital</th>
+                                <th>Requested</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>R5001</td>
+                                <td>David Miller</td>
+                                <td>O+</td>
+                                <td>2</td>
+                                <td>City General</td>
+                                <td>2023-11-10</td>
+                                <td><span class="status fulfilled">Fulfilled</span></td>
+                                <td>
+                                    <button class="btn-action view"><i class="fas fa-eye"></i></button>
+                                    <button class="btn-action print"><i class="fas fa-print"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>R5002</td>
+                                <td>Lisa Taylor</td>
+                                <td>A-</td>
+                                <td>1</td>
+                                <td>University Medical</td>
+                                <td>2023-11-12</td>
+                                <td><span class="status in-progress">In Progress</span></td>
+                                <td>
+                                    <button class="btn-action view"><i class="fas fa-eye"></i></button>
+                                    <button class="btn-action assign"><i class="fas fa-user-plus"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>R5003</td>
+                                <td>James Anderson</td>
+                                <td>B+</td>
+                                <td>3</td>
+                                <td>Children's Mercy</td>
+                                <td>2023-11-14</td>
+                                <td><span class="status pending">Pending</span></td>
+                                <td>
+                                    <button class="btn-action view"><i class="fas fa-eye"></i></button>
+                                    <button class="btn-action assign"><i class="fas fa-user-plus"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>R5004</td>
+                                <td>Jessica Thomas</td>
+                                <td>AB-</td>
+                                <td>1</td>
+                                <td>Veterans Health</td>
+                                <td>2023-11-15</td>
+                                <td><span class="status urgent">Urgent</span></td>
+                                <td>
+                                    <button class="btn-action view"><i class="fas fa-eye"></i></button>
+                                    <button class="btn-action assign"><i class="fas fa-user-plus"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>R5005</td>
+                                <td>Daniel White</td>
+                                <td>O-</td>
+                                <td>4</td>
+                                <td>Regional Medical</td>
+                                <td>2023-11-16</td>
+                                <td><span class="status pending">Pending</span></td>
+                                <td>
+                                    <button class="btn-action view"><i class="fas fa-eye"></i></button>
+                                    <button class="btn-action assign"><i class="fas fa-user-plus"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Users Management -->
+            <section id="users" class="dashboard-section">
+                <div class="section-header">
+                    <h2>User Management</h2>
+                    <div class="header-actions">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" placeholder="Search users...">
+                        </div>
+                        <button class="btn btn-primary">
+                            <i class="fas fa-user-plus"></i> Add User
+                        </button>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table id="usersTable" class="display">
+                        <thead>
+                            <tr>
+                                <th>User ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Last Active</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>U7001</td>
+                                <td>Admin User</td>
+                                <td>admin@lifeblood.org</td>
+                                <td>Super Admin</td>
+                                <td>2023-11-16 09:45</td>
+                                <td><span class="status active">Active</span></td>
+                                <td>
+                                    <button class="btn-action edit"><i class="fas fa-edit"></i></button>
+                                    <button class="btn-action permissions"><i class="fas fa-key"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>U7002</td>
+                                <td>Hospital Manager</td>
+                                <td>manager@cityhospital.org</td>
+                                <td>Hospital Admin</td>
+                                <td>2023-11-15 14:30</td>
+                                <td><span class="status active">Active</span></td>
+                                <td>
+                                    <button class="btn-action edit"><i class="fas fa-edit"></i></button>
+                                    <button class="btn-action permissions"><i class="fas fa-key"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>U7003</td>
+                                <td>Donor Coordinator</td>
+                                <td>coordinator@lifeblood.org</td>
+                                <td>Staff</td>
+                                <td>2023-11-16 10:15</td>
+                                <td><span class="status active">Active</span></td>
+                                <td>
+                                    <button class="btn-action edit"><i class="fas fa-edit"></i></button>
+                                    <button class="btn-action permissions"><i class="fas fa-key"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>U7004</td>
+                                <td>John Donor</td>
+                                <td>john@example.com</td>
+                                <td>Donor</td>
+                                <td>2023-11-14 16:20</td>
+                                <td><span class="status active">Active</span></td>
+                                <td>
+                                    <button class="btn-action edit"><i class="fas fa-edit"></i></button>
+                                    <button class="btn-action view"><i class="fas fa-eye"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>U7005</td>
+                                <td>Requester User</td>
+                                <td>user@example.com</td>
+                                <td>Requester</td>
+                                <td>2023-11-13 11:05</td>
+                                <td><span class="status inactive">Inactive</span></td>
+                                <td>
+                                    <button class="btn-action edit"><i class="fas fa-edit"></i></button>
+                                    <button class="btn-action view"><i class="fas fa-eye"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Add Hospital Modal -->
+            <div class="modal" id="hospitalModal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>Add New Hospital</h3>
+                        <button class="modal-close">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="hospitalForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="hospitalimage">Hospital image</label>
+                                    <input type="file">
+                                </div>
+                                <div class="form-group">
+                                    <label for="hospitalName">Hospital Name*</label>
+                                    <input type="text" id="hospitalName" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="hospitalType">Hospital Type</label>
+                                    <select id="hospitalType">
+                                        <option value="general">General Hospital</option>
+                                        <option value="specialty">Specialty Hospital</option>
+                                        <option value="clinic">Clinic</option>
+                                        <option value="bloodbank">Blood Bank</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="hospitalAddress">Address*</label>
+                                    <input type="text" id="hospitalAddress" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="hospitalCity">City*</label>
+                                    <input type="text" id="hospitalCity" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="hospitalPhone">Phone*</label>
+                                    <input type="tel" id="hospitalPhone" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="hospitalEmail">Email</label>
+                                    <input type="email" id="hospitalEmail">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Blood Types Accepted*</label>
+                                <div class="checkbox-group">
+                                    <label><input type="checkbox" name="bloodTypes" value="O-"> O-</label>
+                                    <label><input type="checkbox" name="bloodTypes" value="O+"> O+</label>
+                                    <label><input type="checkbox" name="bloodTypes" value="A-"> A-</label>
+                                    <label><input type="checkbox" name="bloodTypes" value="A+"> A+</label>
+                                    <label><input type="checkbox" name="bloodTypes" value="B-"> B-</label>
+                                    <label><input type="checkbox" name="bloodTypes" value="B+"> B+</label>
+                                    <label><input type="checkbox" name="bloodTypes" value="AB-"> AB-</label>
+                                    <label><input type="checkbox" name="bloodTypes" value="AB+"> AB+</label>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="hospitalHours">Operating Hours</label>
+                                <textarea id="hospitalHours" rows="2"></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="hospitalAdmin">Hospital Admin Contact</label>
+                                <input type="text" id="hospitalAdmin">
+                            </div>
+                        </form>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn btn-outline modal-cancel">Cancel</button>
+                        <button class="btn btn-primary">Save Hospital</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="assets/js/admin.js"></script>
+</body>
+</html>
